@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:label="DLNA Finder" android:usesCleartextTraffic="true"
+    <application android:name=".App" android:label="DLNA Finder" android:usesCleartextTraffic="true"
         android:theme="@android:style/Theme.DeviceDefault">
         <activity android:name=".AdvertiseActivity" android:exported="true">
             <intent-filter>
