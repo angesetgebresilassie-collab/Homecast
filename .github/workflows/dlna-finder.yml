@@ -1,0 +1,22 @@
+name: Build DLNA Finder APK
+on:
+  push:
+    branches: [dlna-finder]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dlna-finder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - run: keytool -genkeypair -keystore app/release.jks -storepass android -keypass android -alias key -keyalg RSA -validity 10000 -dname CN=DlnaFinder
+      - run: gradle :app:assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DlnaFinder-release
+          path: dlna-finder/app/build/outputs/apk/release/*.apk
